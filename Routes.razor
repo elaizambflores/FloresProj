@@ -1,0 +1,26 @@
+@* ============================================================
+   Routes.razor — Application Router
+   ------------------------------------------------------------
+   Handles page navigation. All @page-decorated components
+   are automatically discovered and matched here.
+   The DefaultLayout wraps every page unless overridden.
+   ============================================================ *@
+
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="routeData"
+                   DefaultLayout="typeof(Components.Layout.MainLayout)" />
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <PageTitle>404 — Not Found</PageTitle>
+        <LayoutView Layout="typeof(Components.Layout.MainLayout)">
+            <div class="not-found-page">
+                <span class="not-found-code">404</span>
+                <h2>Page not found</h2>
+                <p>The page you're looking for doesn't exist.</p>
+                <a href="/" class="btn btn-primary">← Back Home</a>
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>

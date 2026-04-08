@@ -1,0 +1,140 @@
+@* ============================================================
+   Components/Pages/About.razor — About Me Page
+   Route: /about
+   ------------------------------------------------------------
+   ✏️ EDIT HERE: Update content in
+      Services/PortfolioService.cs →
+        GetDeveloper(), GetSkills(), GetEducation()
+   ============================================================ *@
+
+@page "/about"
+@inject PortfolioService Portfolio
+
+<PageTitle>About — @dev.FullName</PageTitle>
+
+<PageWrapper>
+
+    <!-- ══════════════════════════════════════════
+         SECTION 1 — BIO
+    ══════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="about-heading">
+        <SectionHeader Tag="// 01"
+                       Title="About Me"
+                       Subtitle="A little background on who I am and what drives me." />
+
+        <div class="about-grid">
+
+            <!-- Avatar column -->
+            <div class="about-grid__avatar">
+                <div class="avatar-frame">
+                    @* ✏️ EDIT HERE: Replace emoji with your photo *@
+                    @* <img src="@dev.AvatarPath" alt="Photo of @dev.FullName" /> *@
+                    <div class="avatar-placeholder" aria-label="Developer avatar">👤</div>
+                </div>
+                <div class="location-tag">📍 @dev.Location</div>
+            </div>
+
+            <!-- Bio column -->
+            <div class="about-grid__bio">
+                <p class="about-bio">@dev.LongBio</p>
+                <div class="about-actions">
+                    <a href="@dev.ResumeUrl" target="_blank" rel="noopener"
+                       class="btn btn-primary">📄 Download Resume</a>
+                    <a href="/contact" class="btn btn-outline">Let's Talk →</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SECTION 2 — SKILLS (with filter tabs)
+    ══════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="skills-heading">
+        <SectionHeader Tag="// 02"
+                       Title="Skills"
+                       Subtitle="Technologies I work with regularly." />
+
+        <!-- Filter tabs -->
+        <div class="filter-tabs" role="tablist" aria-label="Filter skills by category">
+            <button role="tab"
+                    class="filter-tab @(activeSkillFilter == "All" ? "filter-tab--active" : "")"
+                    aria-selected="@(activeSkillFilter == "All")"
+                    @onclick='() => SetSkillFilter("All")'>All</button>
+
+            @foreach (var cat in skillCategories)
+            {
+                <button role="tab"
+                        class="filter-tab @(activeSkillFilter == cat ? "filter-tab--active" : "")"
+                        aria-selected="@(activeSkillFilter == cat)"
+                        @onclick="() => SetSkillFilter(cat)">@cat</button>
+            }
+        </div>
+
+        <!-- Skill bars grid -->
+        <div class="skills-grid">
+            @foreach (var skill in filteredSkills)
+            {
+                <SkillBar Skill="@skill" />
+            }
+        </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         SECTION 3 — EDUCATION
+    ══════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="edu-heading">
+        <SectionHeader Tag="// 03" Title="Education" />
+
+        <div class="edu-list">
+            @foreach (var edu in education)
+            {
+                <div class="edu-card">
+                    <div class="edu-card__icon" aria-hidden="true">🎓</div>
+                    <div class="edu-card__info">
+                        <strong class="edu-card__degree">@edu.Degree</strong>
+                        <span  class="edu-card__school">@edu.School</span>
+                        <span  class="edu-card__period">@edu.Period</span>
+                        @if (!string.IsNullOrEmpty(edu.Note))
+                        {
+                            <span class="edu-card__note">✦ @edu.Note</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+    </section>
+
+</PageWrapper>
+
+@code {
+    // ── Injected data ─────────────────────────────────────────
+    private Developer        dev        = new();
+    private List<Skill>      skills     = new();
+    private List<Education>  education  = new();
+
+    // ── Skill filter state ────────────────────────────────────
+    private string activeSkillFilter = "All";
+
+    private IEnumerable<string> skillCategories =>
+        skills.Select(s => s.Category).Distinct();
+
+    private IEnumerable<Skill> filteredSkills =>
+        activeSkillFilter == "All"
+            ? skills
+            : skills.Where(s => s.Category == activeSkillFilter);
+
+    // ── Lifecycle ─────────────────────────────────────────────
+    protected override void OnInitialized()
+    {
+        dev       = Portfolio.GetDeveloper();
+        skills    = Portfolio.GetSkills();
+        education = Portfolio.GetEducation();
+    }
+
+    // ── Interaction ───────────────────────────────────────────
+    private void SetSkillFilter(string category) =>
+        activeSkillFilter = category;
+}

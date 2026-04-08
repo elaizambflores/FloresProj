@@ -1,0 +1,14 @@
+@* ============================================================
+   Components/Shared/PageWrapper.razor — Page Container
+   ------------------------------------------------------------
+   Wraps page content with consistent max-width and padding.
+   Use this as the outer container on every page.
+   ============================================================ *@
+
+<div class="page-wrapper">
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

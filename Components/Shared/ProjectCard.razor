@@ -1,0 +1,81 @@
+@* ============================================================
+   Components/Shared/ProjectCard.razor — Project Card
+   ------------------------------------------------------------
+   Reusable card component used in the Projects page.
+   Accepts a Project model as a parameter.
+   Click the card header to expand/collapse the description.
+   ============================================================ *@
+
+<article class="project-card @(expanded ? "project-card--open" : "") @(Project.IsFeatured ? "project-card--featured" : "")"
+         role="button"
+         tabindex="0"
+         aria-expanded="@expanded"
+         @onclick="Toggle"
+         @onkeydown="HandleKeyDown">
+
+    @if (Project.IsFeatured)
+    {
+        <span class="featured-label">Featured</span>
+    }
+
+    <!-- Card Header — always visible -->
+    <div class="project-card__header">
+        <div class="project-card__icon">@Project.EmojiIcon</div>
+        <div class="project-card__meta">
+            <h3 class="project-card__title">@Project.Title</h3>
+            <div class="project-card__tags">
+                @foreach (var tech in Project.Technologies)
+                {
+                    <span class="tech-tag">@tech</span>
+                }
+            </div>
+        </div>
+        <span class="project-card__chevron" aria-hidden="true">
+            @(expanded ? "▲" : "▼")
+        </span>
+    </div>
+
+    <!-- Card Body — shown when expanded -->
+    @if (expanded)
+    {
+        <div class="project-card__body">
+            <p class="project-card__desc">@Project.Description</p>
+            <div class="project-card__actions">
+                @if (!string.IsNullOrEmpty(Project.GitHubUrl))
+                {
+                    <a href="@Project.GitHubUrl" target="_blank" rel="noopener"
+                       class="btn btn-outline" @onclick:stopPropagation="true">
+                        ⭐ View Code
+                    </a>
+                }
+                @if (!string.IsNullOrEmpty(Project.LiveUrl))
+                {
+                    <a href="@Project.LiveUrl" target="_blank" rel="noopener"
+                       class="btn btn-accent" @onclick:stopPropagation="true">
+                        🚀 Live Demo
+                    </a>
+                }
+            </div>
+        </div>
+    }
+
+</article>
+
+@code {
+    // ── Parameters ────────────────────────────────────────────
+    /// <summary>The project data to display. Required.</summary>
+    [Parameter, EditorRequired]
+    public Project Project { get; set; } = default!;
+
+    // ── State ─────────────────────────────────────────────────
+    private bool expanded = false;
+
+    // ── Interaction ───────────────────────────────────────────
+    private void Toggle() => expanded = !expanded;
+
+    /// <summary>Allow keyboard activation (Enter / Space).</summary>
+    private void HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key is "Enter" or " ") Toggle();
+    }
+}

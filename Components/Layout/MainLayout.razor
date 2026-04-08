@@ -1,0 +1,19 @@
+@* ============================================================
+   Components/Layout/MainLayout.razor — Root Page Layout
+   ------------------------------------------------------------
+   Every page is wrapped inside this layout.
+   It renders the NavBar at the top, the page content in
+   <main>, and the Footer at the bottom.
+   ============================================================ *@
+
+@inherits LayoutComponentBase
+
+<div class="app-shell">
+    <NavBar />
+
+    <main class="main-content" id="main">
+        @Body
+    </main>
+
+    <SiteFooter />
+</div>

@@ -1,0 +1,26 @@
+@* ============================================================
+   Components/Shared/SkillBar.razor — Skill Progress Bar
+   ------------------------------------------------------------
+   Reusable animated skill bar used on the About page.
+   Pass a Skill model; the CSS transition handles animation.
+   ============================================================ *@
+
+<div class="skill-bar">
+    <div class="skill-bar__header">
+        <span class="skill-bar__name">
+            <span class="skill-bar__icon" aria-hidden="true">@Skill.Icon</span>
+            @Skill.Name
+        </span>
+        <span class="skill-bar__level">@Skill.Level%</span>
+    </div>
+    <div class="skill-bar__track" role="progressbar"
+         aria-valuenow="@Skill.Level" aria-valuemin="0" aria-valuemax="100"
+         aria-label="@Skill.Name proficiency: @Skill.Level percent">
+        <div class="skill-bar__fill" style="width: @(Skill.Level)%"></div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public Skill Skill { get; set; } = default!;
+}

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "eExZQ4xwjjY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\danic\\OneDrive\\ate lai\\blazor-portfolio-net10\\blazor-portfolio\\FloresProj.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\danic\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.5\\microsoft.aspnetcore.app.internal.assets.10.0.5.nupkg.sha512"
+  ],
+  "logs": []
+}

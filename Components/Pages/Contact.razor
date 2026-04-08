@@ -1,0 +1,207 @@
+@* ============================================================
+   Components/Pages/Contact.razor — Contact Page
+   Route: /contact
+   ------------------------------------------------------------
+   Uses Blazor's EditForm with DataAnnotationsValidator for
+   proper client-side validation.
+
+   ✏️ EDIT HERE: Wire up real email sending in
+      Services/PortfolioService.cs → SubmitContactAsync()
+   ============================================================ *@
+
+@page "/contact"
+@inject PortfolioService Portfolio
+
+<PageTitle>Contact — @dev.FullName</PageTitle>
+
+<PageWrapper>
+
+    <section class="section" aria-labelledby="contact-heading">
+        <SectionHeader Tag="// 05"
+                       Title="Get In Touch"
+                       Subtitle="Have an idea, an opportunity, or just want to say hi?" />
+
+        <div class="contact-grid">
+
+            <!-- ── Left: Info cards ─────────────────────── -->
+            <div class="contact-info">
+
+                <div class="contact-info-card">
+                    <span class="contact-info-card__icon">📧</span>
+                    <div>
+                        <strong>Email</strong>
+                        <a href="mailto:@dev.Email">@dev.Email</a>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <span class="contact-info-card__icon">🐙</span>
+                    <div>
+                        <strong>GitHub</strong>
+                        <a href="@dev.GitHubUrl" target="_blank" rel="noopener">
+                            @dev.GitHubUrl.Replace("https://", "")
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <span class="contact-info-card__icon">💼</span>
+                    <div>
+                        <strong>LinkedIn</strong>
+                        <a href="@dev.LinkedInUrl" target="_blank" rel="noopener">
+                            @dev.LinkedInUrl.Replace("https://", "")
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-info-card">
+                    <span class="contact-info-card__icon">📍</span>
+                    <div>
+                        <strong>Location</strong>
+                        <span>@dev.Location</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ── Right: Form ──────────────────────────── -->
+            <div class="contact-form-panel">
+
+                @if (submitSuccess)
+                {
+                    <!-- Success state -->
+                    <div class="contact-success">
+                        <span class="contact-success__emoji">🎉</span>
+                        <h3>Message sent!</h3>
+                        <p>Thanks for reaching out. I'll get back to you soon.</p>
+                        <button class="btn btn-outline" @onclick="ResetForm">
+                            Send Another Message
+                        </button>
+                    </div>
+                }
+                else
+                {
+                    <!-- EditForm with full validation -->
+                    <EditForm Model="formModel"
+                              OnValidSubmit="HandleValidSubmit"
+                              class="contact-form"
+                              novalidate>
+
+                        <DataAnnotationsValidator />
+
+                        <!-- Name -->
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <InputText id="contact-name"
+                                       class="form-input"
+                                       placeholder="Jane Doe"
+                                       @bind-Value="formModel.Name" />
+                            <ValidationMessage For="() => formModel.Name"
+                                               class="form-error" />
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="contact-email">Email Address</label>
+                            <InputText id="contact-email"
+                                       class="form-input"
+                                       placeholder="jane@example.com"
+                                       @bind-Value="formModel.Email" />
+                            <ValidationMessage For="() => formModel.Email"
+                                               class="form-error" />
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="form-group">
+                            <label for="contact-subject">Subject</label>
+                            <InputText id="contact-subject"
+                                       class="form-input"
+                                       placeholder="Project collaboration"
+                                       @bind-Value="formModel.Subject" />
+                            <ValidationMessage For="() => formModel.Subject"
+                                               class="form-error" />
+                        </div>
+
+                        <!-- Message -->
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <InputTextArea id="contact-message"
+                                           class="form-input form-textarea"
+                                           rows="5"
+                                           placeholder="Hi Alex, I'd love to collaborate on..."
+                                           @bind-Value="formModel.Message" />
+                            <ValidationMessage For="() => formModel.Message"
+                                               class="form-error" />
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit"
+                                class="btn btn-primary btn-full"
+                                disabled="@isSubmitting">
+                            @(isSubmitting ? "Sending…" : "Send Message ✉️")
+                        </button>
+
+                        @if (submitError)
+                        {
+                            <p class="form-error form-error--global">
+                                Something went wrong. Please try again or email directly.
+                            </p>
+                        }
+
+                    </EditForm>
+                }
+
+            </div>
+
+        </div>
+    </section>
+
+</PageWrapper>
+
+@code {
+    // ── Data ──────────────────────────────────────────────────
+    private Developer dev = new();
+
+    // ── Form model ────────────────────────────────────────────
+    private ContactMessage formModel = new();
+
+    // ── UI state ──────────────────────────────────────────────
+    private bool isSubmitting = false;
+    private bool submitSuccess = false;
+    private bool submitError   = false;
+
+    // ── Lifecycle ─────────────────────────────────────────────
+    protected override void OnInitialized()
+    {
+        dev = Portfolio.GetDeveloper();
+    }
+
+    // ── Form submission ───────────────────────────────────────
+    private async Task HandleValidSubmit()
+    {
+        isSubmitting = true;
+        submitError  = false;
+
+        try
+        {
+            var ok = await Portfolio.SubmitContactAsync(formModel);
+            submitSuccess = ok;
+            if (!ok) submitError = true;
+        }
+        catch
+        {
+            submitError = true;
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+
+    private void ResetForm()
+    {
+        formModel     = new();
+        submitSuccess = false;
+        submitError   = false;
+    }
+}

@@ -1,0 +1,42 @@
+@* ============================================================
+   App.razor — HTML Document Shell
+   ------------------------------------------------------------
+   This is the outermost HTML document for Blazor Server.
+   - Links CSS stylesheets
+   - Bootstraps the Blazor Server circuit (blazor.server.js)
+   - HeadOutlet allows pages to inject <title> and <meta> tags
+   ============================================================ *@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ✏️ EDIT HERE: Update your site title and meta description -->
+    <title>Alex Rivera — Portfolio</title>
+    <meta name="description" content="Student developer portfolio — CS student & full-stack enthusiast." />
+
+    <base href="/" />
+
+    <!-- Google Fonts: Cormorant (display) + Outfit (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Stylesheets (order matters) -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+
+    <HeadOutlet />
+</head>
+<body>
+    <Routes />
+    <!-- Blazor Server WebSocket circuit -->
+    <script src="_framework/blazor.server.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+@* ============================================================
+   Components/Pages/Projects.razor — Projects Showcase
+   Route: /projects
+   ------------------------------------------------------------
+   ✏️ EDIT HERE: Add/remove projects in
+      Services/PortfolioService.cs → GetProjects()
+   ============================================================ *@
+
+@page "/projects"
+@inject PortfolioService Portfolio
+
+<PageTitle>Projects — @dev.FullName</PageTitle>
+
+<PageWrapper>
+
+    <section class="section" aria-labelledby="projects-heading">
+        <SectionHeader Tag="// 04"
+                       Title="My Projects"
+                       Subtitle="Click any card to expand and see more details." />
+
+        <!-- Technology filter tabs -->
+        <div class="filter-tabs" role="tablist" aria-label="Filter projects by technology">
+            <button role="tab"
+                    class="filter-tab @(activeTechFilter == "All" ? "filter-tab--active" : "")"
+                    aria-selected="@(activeTechFilter == "All")"
+                    @onclick='() => SetFilter("All")'>All</button>
+
+            @foreach (var tech in allTechnologies)
+            {
+                <button role="tab"
+                        class="filter-tab @(activeTechFilter == tech ? "filter-tab--active" : "")"
+                        aria-selected="@(activeTechFilter == tech)"
+                        @onclick="() => SetFilter(tech)">@tech</button>
+            }
+        </div>
+
+        <!-- Result count -->
+        <p class="result-count">
+            Showing <strong>@filteredProjects.Count()</strong>
+            project@(filteredProjects.Count() == 1 ? "" : "s")
+            @(activeTechFilter != "All" ? $" tagged '{activeTechFilter}'" : "")
+        </p>
+
+        <!-- Featured strip -->
+        @if (activeTechFilter == "All")
+        {
+            var featured = allProjects.Where(p => p.IsFeatured).ToList();
+            if (featured.Count > 0)
+            {
+                <div class="projects-featured">
+                    @foreach (var p in featured)
+                    {
+                        <ProjectCard Project="@p" />
+                    }
+                </div>
+
+                var rest = allProjects.Where(p => !p.IsFeatured).ToList();
+                if (rest.Count > 0)
+                {
+                    <h3 class="projects-other-label">Other Projects</h3>
+                    <div class="projects-list">
+                        @foreach (var p in rest)
+                        {
+                            <ProjectCard Project="@p" />
+                        }
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="projects-list">
+                    @foreach (var p in filteredProjects)
+                    {
+                        <ProjectCard Project="@p" />
+                    }
+                </div>
+            }
+        }
+        else
+        {
+            <div class="projects-list">
+                @foreach (var p in filteredProjects)
+                {
+                    <ProjectCard Project="@p" />
+                }
+
+                @if (!filteredProjects.Any())
+                {
+                    <div class="empty-state">
+                        <span>🔍</span>
+                        <p>No projects found for "@activeTechFilter".</p>
+                        <button class="btn btn-outline" @onclick='() => SetFilter("All")'>
+                            Clear filter
+                        </button>
+                    </div>
+                }
+            </div>
+        }
+
+    </section>
+
+</PageWrapper>
+
+@code {
+    // ── Data ──────────────────────────────────────────────────
+    private Developer    dev        = new();
+    private List<Project> allProjects = new();
+
+    // ── Filter state ──────────────────────────────────────────
+    private string activeTechFilter = "All";
+
+    private IEnumerable<string> allTechnologies =>
+        allProjects
+            .SelectMany(p => p.Technologies)
+            .Distinct()
+            .OrderBy(t => t);
+
+    private IEnumerable<Project> filteredProjects =>
+        activeTechFilter == "All"
+            ? allProjects
+            : allProjects.Where(p =>
+                p.Technologies.Contains(
+                    activeTechFilter,
+                    StringComparer.OrdinalIgnoreCase));
+
+    // ── Lifecycle ─────────────────────────────────────────────
+    protected override void OnInitialized()
+    {
+        dev         = Portfolio.GetDeveloper();
+        allProjects = Portfolio.GetProjects();
+    }
+
+    // ── Interaction ───────────────────────────────────────────
+    private void SetFilter(string tech) => activeTechFilter = tech;
+}

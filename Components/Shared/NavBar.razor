@@ -1,0 +1,75 @@
+@* ============================================================
+   Components/Shared/NavBar.razor — Navigation Bar
+   ------------------------------------------------------------
+   Responsive navigation with:
+   - Logo / name linking to home
+   - Desktop nav links
+   - Animated hamburger menu for mobile
+   - Availability status dot
+   ============================================================ *@
+
+@inject PortfolioService Portfolio
+
+<header class="navbar @(scrolled ? "navbar--scrolled" : "")">
+    <div class="navbar__inner">
+
+        <!-- Logo -->
+        <a href="/" class="navbar__logo">
+            <span class="logo__mark"></span>
+            <span class="logo__name">@dev.FullName</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <nav class="navbar__links" aria-label="Main navigation">
+            <NavLink href="/"         Match="NavLinkMatch.All">Home</NavLink>
+            <NavLink href="/about">About</NavLink>
+            <NavLink href="/projects">Projects</NavLink>
+            <NavLink href="/contact">Contact</NavLink>
+        </nav>
+
+        <!-- Availability Badge + Hamburger -->
+        <div class="navbar__right">
+            @if (dev.IsAvailable)
+            {
+                <span class="avail-badge">
+                    <span class="avail-dot"></span>
+                    @dev.AvailabilityLabel
+                </span>
+            }
+            <button class="hamburger @(menuOpen ? "hamburger--open" : "")"
+                    @onclick="ToggleMenu"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="@menuOpen">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu @(menuOpen ? "mobile-menu--open" : "")">
+        <NavLink href="/"         Match="NavLinkMatch.All" @onclick="CloseMenu">Home</NavLink>
+        <NavLink href="/about"                             @onclick="CloseMenu">About</NavLink>
+        <NavLink href="/projects"                          @onclick="CloseMenu">Projects</NavLink>
+        <NavLink href="/contact"                           @onclick="CloseMenu">Contact</NavLink>
+    </div>
+</header>
+
+@code {
+    // ── State ──────────────────────────────────────────────
+    private Developer dev = new();
+    private bool menuOpen = false;
+    private bool scrolled = false;  // reserved for JS scroll detection
+
+    // ── Lifecycle ──────────────────────────────────────────
+    protected override void OnInitialized()
+    {
+        dev = Portfolio.GetDeveloper();
+    }
+
+    // ── Interaction ────────────────────────────────────────
+    private void ToggleMenu() => menuOpen = !menuOpen;
+    private void CloseMenu()  => menuOpen = false;
+}

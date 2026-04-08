@@ -1,0 +1,21 @@
+@* ============================================================
+   Components/Shared/SectionHeader.razor — Section Title
+   ------------------------------------------------------------
+   Reusable heading block used at the top of every section.
+   Accepts a Tag (monospace label), Title, and optional Subtitle.
+   ============================================================ *@
+
+<div class="section-header">
+    <span class="section-header__tag">@Tag</span>
+    <h2 class="section-header__title">@Title</h2>
+    @if (!string.IsNullOrWhiteSpace(Subtitle))
+    {
+        <p class="section-header__subtitle">@Subtitle</p>
+    }
+</div>
+
+@code {
+    [Parameter] public string Tag      { get; set; } = "// 00";
+    [Parameter] public string Title    { get; set; } = "Section";
+    [Parameter] public string Subtitle { get; set; } = "";
+}

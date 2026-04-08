@@ -1,0 +1,88 @@
+/* ============================================================
+   css/variables.css — Design Tokens (Single Source of Truth)
+   ------------------------------------------------------------
+   ✏️ CUSTOMIZE THIS: Change your entire look by editing only
+   this file. All other stylesheets reference these variables.
+   ============================================================ */
+
+:root {
+
+  /* ── Color Palette ────────────────────────────────────────
+     CUSTOMIZE THIS: Your brand palette.
+     ──────────────────────────────────────────────────────── */
+  --c-primary:     #281C59;   /* Deep indigo  — headings, nav, primary buttons   */
+  --c-secondary:   #4E8D9C;   /* Teal         — links, accents, secondary UI     */
+  --c-accent:      #85C79A;   /* Sage green   — tags, badges, highlights         */
+  --c-bg:          #EDF7BD;   /* Soft lime    — page background                  */
+  --c-surface:     #FFFFFF;   /* White        — card / form surfaces             */
+  --c-surface-2:   #F5FBE8;   /* Off-white    — alternate surface                */
+  --c-border:      #D5EDAA;   /* Light green  — borders, dividers                */
+  --c-text:        #1A1430;   /* Near-black   — body text                        */
+  --c-muted:       #5C6B74;   /* Grey         — secondary/muted text             */
+  --c-error:       #D95F5F;   /* Red          — validation errors                */
+  --c-success:     #3B9E6A;   /* Green        — success states                   */
+
+  /* ── Derived / Semantic ───────────────────────────────── */
+  --c-primary-light:  rgba(40, 28, 89, 0.08);
+  --c-secondary-light: rgba(78, 141, 156, 0.15);
+  --c-accent-light:   rgba(133, 199, 154, 0.2);
+
+  /* ── Typography ───────────────────────────────────────────
+     CUSTOMIZE THIS: Swap font names here if you change
+     the Google Fonts import in App.razor.
+     ──────────────────────────────────────────────────────── */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ── Font scale ──────────────────────────────────────────── */
+  --text-xs:   0.75rem;   /*  12px */
+  --text-sm:   0.875rem;  /*  14px */
+  --text-base: 1rem;      /*  16px */
+  --text-lg:   1.125rem;  /*  18px */
+  --text-xl:   1.25rem;   /*  20px */
+  --text-2xl:  1.5rem;    /*  24px */
+  --text-3xl:  2rem;      /*  32px */
+  --text-4xl:  2.75rem;   /*  44px */
+  --text-5xl:  3.5rem;    /*  56px */
+  --text-6xl:  4.5rem;    /*  72px */
+
+  /* ── Spacing scale ───────────────────────────────────────── */
+  --sp-1:  0.25rem;   /*  4px */
+  --sp-2:  0.5rem;    /*  8px */
+  --sp-3:  0.75rem;   /* 12px */
+  --sp-4:  1rem;      /* 16px */
+  --sp-5:  1.25rem;   /* 20px */
+  --sp-6:  1.5rem;    /* 24px */
+  --sp-8:  2rem;      /* 32px */
+  --sp-10: 2.5rem;    /* 40px */
+  --sp-12: 3rem;      /* 48px */
+  --sp-16: 4rem;      /* 64px */
+  --sp-20: 5rem;      /* 80px */
+  --sp-24: 6rem;      /* 96px */
+
+  /* ── Border Radius ───────────────────────────────────────── */
+  --r-sm:   6px;
+  --r-md:   12px;
+  --r-lg:   20px;
+  --r-xl:   28px;
+  --r-full: 9999px;
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow-xs: 0 1px 3px rgba(40, 28, 89, 0.06);
+  --shadow-sm: 0 2px 8px rgba(40, 28, 89, 0.09);
+  --shadow-md: 0 4px 20px rgba(40, 28, 89, 0.12);
+  --shadow-lg: 0 8px 40px rgba(40, 28, 89, 0.16);
+  --shadow-xl: 0 16px 60px rgba(40, 28, 89, 0.20);
+
+  /* ── Transitions ─────────────────────────────────────────── */
+  --ease:      0.2s ease;
+  --ease-slow: 0.4s ease;
+  --ease-spring: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Layout ──────────────────────────────────────────────── */
+  --max-w:      1120px;
+  --nav-h:      64px;
+  --page-px:    clamp(1rem, 5vw, 3rem);
+  --page-py:    clamp(3rem, 8vw, 6rem);
+}
