@@ -50,11 +50,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\danic\\OneDrive\\ate lai\\blazor-portfolio-net10\\blazor-portfolio\\FloresProj.csproj",
+      "projectUniqueName": "C:\\Users\\danic\\OneDrive\\Desktop\\FloresProj\\FloresProj.csproj",
       "projectName": "FloresProj",
-      "projectPath": "C:\\Users\\danic\\OneDrive\\ate lai\\blazor-portfolio-net10\\blazor-portfolio\\FloresProj.csproj",
+      "projectPath": "C:\\Users\\danic\\OneDrive\\Desktop\\FloresProj\\FloresProj.csproj",
       "packagesPath": "C:\\Users\\danic\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\danic\\OneDrive\\ate lai\\blazor-portfolio-net10\\blazor-portfolio\\obj\\",
+      "outputPath": "C:\\Users\\danic\\OneDrive\\Desktop\\FloresProj\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\danic\\AppData\\Roaming\\NuGet\\NuGet.Config"

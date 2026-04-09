@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FloresProj")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f7f28163ca8ed352e50322113d5d1788fe76d96c")]
 [assembly: System.Reflection.AssemblyProductAttribute("FloresProj")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FloresProj")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
